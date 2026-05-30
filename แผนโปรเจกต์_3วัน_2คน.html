@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แผนโปรเจกต์ — ขอนแก่น Smart City 3 วัน 2 คน</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e17;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --person-a: #00d4ff;
+    --person-b: #f59e0b;
+    --both: #10b981;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #0a0e17 0%, #0d1b2e 50%, #0a0e17 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* ─── LEGEND ─── */
+  .legend {
+    display: flex;
+    gap: 20px;
+    padding: 16px 40px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ─── MAIN ─── */
+  .main { padding: 32px 40px; max-width: 1100px; }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    margin-top: 40px;
+  }
+  .section-header:first-child { margin-top: 0; }
+  .section-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* ─── STACK CARD ─── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stack-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .stack-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .stack-value {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 14px;
+  }
+  .stack-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* ─── SCOPE TABLE ─── */
+  .scope-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .scope-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .scope-card.do { border-left: 3px solid var(--accent3); }
+  .scope-card.skip { border-left: 3px solid #ef4444; }
+  .scope-card h4 {
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .scope-card.do h4 { color: var(--accent3); }
+  .scope-card.skip h4 { color: #ef4444; }
+  .scope-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .scope-item::before { content: '›'; color: var(--text-muted); flex-shrink: 0; }
+  .scope-card.do .scope-item::before { color: var(--accent3); }
+  .scope-card.skip .scope-item::before { color: #ef4444; }
+
+  /* ─── DAY BLOCK ─── */
+  .day-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+  .day-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+    min-width: 36px;
+  }
+  .day-info h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .day-info p { font-size: 12px; color: var(--text-muted); }
+  .day-goal {
+    margin-left: auto;
+    background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.3);
+    color: var(--accent3);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    white-space: nowrap;
+  }
+
+  .day-body { padding: 20px 24px; }
+
+  /* ─── TIME BLOCK ─── */
+  .time-section {
+    margin-bottom: 20px;
+  }
+  .time-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .time-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .time-tag.morning { background: rgba(245,158,11,0.15); color: var(--accent4); border: 1px solid rgba(245,158,11,0.3); }
+  .time-tag.afternoon { background: rgba(124,58,237,0.15); color: #a78bfa; border: 1px solid rgba(124,58,237,0.3); }
+  .time-tag.evening { background: rgba(239,68,68,0.1); color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+  .time-desc { font-size: 12px; color: var(--text-muted); }
+
+  /* ─── SPLIT TASKS ─── */
+  .split-tasks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .split-tasks.full { grid-template-columns: 1fr; }
+  .person-card {
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1px solid;
+  }
+  .person-card.person-a {
+    background: rgba(0,212,255,0.04);
+    border-color: rgba(0,212,255,0.2);
+  }
+  .person-card.person-b {
+    background: rgba(245,158,11,0.04);
+    border-color: rgba(245,158,11,0.2);
+  }
+  .person-card.both-card {
+    background: rgba(16,185,129,0.04);
+    border-color: rgba(16,185,129,0.2);
+    grid-column: 1 / -1;
+  }
+  .person-name {
+    font-size: 11px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .person-card.person-a .person-name { color: var(--person-a); }
+  .person-card.person-b .person-name { color: var(--person-b); }
+  .person-card.both-card .person-name { color: var(--both); }
+  .task-item {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .task-bullet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  /* ─── DELIVERABLE ─── */
+  .deliverable {
+    margin-top: 16px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .deliverable-icon { font-size: 16px; flex-shrink: 0; }
+  .deliverable-text { font-size: 13px; color: var(--text-muted); }
+  .deliverable-text strong { color: var(--accent3); }
+
+  /* ─── API TABLE ─── */
+  .api-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .api-table th {
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .api-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+  .api-table tr:last-child td { border-bottom: none; }
+  .api-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .api-path {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--accent);
+    font-size: 12px;
+  }
+  .api-who {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+  }
+  .api-who.a { background: rgba(0,212,255,0.1); color: var(--person-a); border: 1px solid rgba(0,212,255,0.3); }
+  .api-who.b { background: rgba(245,158,11,0.1); color: var(--person-b); border: 1px solid rgba(245,158,11,0.3); }
+
+  .api-table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  /* ─── PROMPT BOX ─── */
+  .prompt-section { margin-bottom: 24px; }
+  .prompt-title {
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .prompt-title span {
+    background: var(--surface2);
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .prompt-box {
+    background: #060a12;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .prompt-header {
+    background: var(--surface2);
+    padding: 8px 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .prompt-tag {
+    background: rgba(0,212,255,0.1);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+  }
+  .prompt-content {
+    padding: 16px 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #c8d6e5;
+    white-space: pre-wrap;
+  }
+  .prompt-content .comment { color: #4a5568; }
+  .prompt-content .keyword { color: var(--accent); }
+  .prompt-content .value { color: var(--accent3); }
+  .prompt-content .string { color: var(--accent4); }
+
+  /* ─── RULES ─── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .rule-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .rule-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--accent);
+    opacity: 0.4;
+    margin-bottom: 6px;
+  }
+  .rule-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .rule-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── CHECKLIST ─── */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .check-label { flex: 1; }
+  .check-who {
+    font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .check-who.a { background: rgba(0,212,255,0.1); color: var(--person-a); }
+  .check-who.b { background: rgba(245,158,11,0.1); color: var(--person-b); }
+  .check-who.both { background: rgba(16,185,129,0.1); color: var(--both); }
+
+  .checklist-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 20px;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    margin-top: 48px;
+    padding: 24px 40px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 24px 0;
+  }
+
+  @media (max-width: 640px) {
+    .hero, .main, .legend, .footer { padding-left: 20px; padding-right: 20px; }
+    .split-tasks { grid-template-columns: 1fr; }
+    .split-tasks .person-card.both-card { grid-column: 1; }
+    .scope-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 22px; }
+    .day-goal { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">SMART CITY · KHON KAEN · 2026</div>
+  <h1>แผนโปรเจกต์ <span>3 วัน</span> — ทีม 2 คน</h1>
+  <p class="hero-sub">ระบบวิเคราะห์คำร้องประชาชน เทศบาลนครขอนแก่น · 46,189 รายการ</p>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="dot" style="background:var(--person-a)"></div> คนที่ A — Backend / Data</div>
+  <div class="legend-item"><div class="dot" style="background:var(--person-b)"></div> คนที่ B — Frontend / UI</div>
+  <div class="legend-item"><div class="dot" style="background:var(--both)"></div> ทำด้วยกัน</div>
+</div>
+
+<div class="main">
+
+  <!-- ── 01 TECH STACK ── -->
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <span class="section-title">Tech Stack ที่ใช้</span>
+  </div>
+
+  <div class="stack-grid">
+    <div class="stack-card">
+      <div class="stack-label">Frontend</div>
+      <div class="stack-value">React + Vite</div>
+      <div class="stack-desc">Recharts สำหรับกราฟ, Tailwind CSS</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-label">Backend</div>
+      <div class="stack-value">Python + FastAPI</div>
+      <div class="stack-desc">pandas อ่าน Excel โดยตรง ไม่ต้องมี DB</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-label">AI Coding</div>
+      <div class="stack-value">Google Antigravity</div>
+      <div class="stack-desc">Generate boilerplate + UI components</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-label">Deploy</div>
+      <div class="stack-value">Vercel + Railway</div>
+      <div class="stack-desc">ฟรี, deploy ใน 5 นาที</div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-label">Collab</div>
+      <div class="stack-value">GitHub</div>
+      <div class="stack-desc">คนละ branch, merge วันที่ 3</div>
+    </div>
+  </div>
+
+  <!-- ── 02 SCOPE ── -->
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <span class="section-title">Scope — ทำ vs ตัดออก</span>
+  </div>
+
+  <div class="scope-grid">
+    <div class="scope-card do">
+      <h4>✓ ทำ (3 วัน)</h4>
+      <div class="scope-item">Dashboard สถิติรวม + กราฟหลัก</div>
+      <div class="scope-item">Performance — ระยะเวลาต่อฝ่าย/ส่วนงาน</div>
+      <div class="scope-item">Data Table — ค้นหา, กรอง, แสดงรายการ</div>
+      <div class="scope-item">Bar chart คำร้องตามเขต</div>
+      <div class="scope-item">สถิติสถานะ (เสร็จ / กำลังดำเนินการ / ค้างอยู่)</div>
+    </div>
+    <div class="scope-card skip">
+      <h4>✗ ตัดออก (เพิ่มทีหลัง)</h4>
+      <div class="scope-item">NLP / Topic Modeling เชิงลึก</div>
+      <div class="scope-item">แผนที่ Leaflet (Geospatial)</div>
+      <div class="scope-item">Predictive Model ML</div>
+      <div class="scope-item">Login / Authentication</div>
+      <div class="scope-item">Word Cloud</div>
+    </div>
+  </div>
+
+  <!-- ── 03 API CONTRACT ── -->
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <span class="section-title">API Contract — ตกลงก่อน Coding</span>
+  </div>
+
+  <div class="api-table-wrap">
+    <table class="api-table">
+      <thead>
+        <tr>
+          <th>Endpoint</th>
+          <th>Return ข้อมูล</th>
+          <th>ใครทำ</th>
+          <th>หน้าที่ใช้</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="api-path">GET /api/summary</span></td>
+          <td>จำนวนคำร้องทั้งหมด, สถิติรวม, top ประเภท</td>
+          <td><span class="api-who a">A</span></td>
+          <td>Dashboard</td>
+        </tr>
+        <tr>
+          <td><span class="api-path">GET /api/by-type</span></td>
+          <td>array [{type, count, percent}]</td>
+          <td><span class="api-who a">A</span></td>
+          <td>Dashboard (Donut)</td>
+        </tr>
+        <tr>
+          <td><span class="api-path">GET /api/by-department</span></td>
+          <td>array [{dept, count, avg_days}]</td>
+          <td><span class="api-who a">A</span></td>
+          <td>Dashboard (Bar)</td>
+        </tr>
+        <tr>
+          <td><span class="api-path">GET /api/performance</span></td>
+          <td>array [{dept, avg_days, min, max, total}]</td>
+          <td><span class="api-who a">A</span></td>
+          <td>Performance</td>
+        </tr>
+        <tr>
+          <td><span class="api-path">GET /api/by-district</span></td>
+          <td>array [{district, count}] เรียงมาก→น้อย</td>
+          <td><span class="api-who a">A</span></td>
+          <td>Dashboard (Geo Bar)</td>
+        </tr>
+        <tr>
+          <td><span class="api-path">GET /api/by-status</span></td>
+          <td>array [{status, count}]</td>
+          <td><span class="api-who a">A</span></td>
+          <td>Dashboard</td>
+        </tr>
+        <tr>
+          <td><span class="api-path">GET /api/records</span></td>
+          <td>paginated list, รองรับ ?search=&type=&district=</td>
+          <td><span class="api-who a">A</span></td>
+          <td>Data Table</td>
+        </tr>
+        <tr>
+          <td><span class="api-path">GET /api/monthly-trend</span></td>
+          <td>array [{month, count}] ย้อนหลัง 12 เดือน</td>
+          <td><span class="api-who a">A</span></td>
+          <td>Dashboard (Line)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── 04 DAY-BY-DAY ── -->
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <span class="section-title">แผนรายวัน — ละเอียดทุก Session</span>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-badge">D1</div>
+      <div class="day-info">
+        <h3>วันที่ 1 — Setup + Data + Skeleton</h3>
+        <p>เตรียมทุกอย่างให้พร้อม, ต่อกันได้วันที่ 2</p>
+      </div>
+      <div class="day-goal">เป้า: API return JSON + UI layout ครบ</div>
+    </div>
+    <div class="day-body">
+
+      <div class="time-section">
+        <div class="time-label">
+          <span class="time-tag morning">เช้า 09:00–11:00</span>
+          <span class="time-desc">ทำด้วยกัน 2 ชั่วโมง</span>
+        </div>
+        <div class="split-tasks full">
+          <div class="person-card both-card">
+            <div class="person-name">● ทั้งสองคน</div>
+            <div class="task-item"><span class="task-bullet">▸</span>เปิดไฟล์ Excel ดูข้อมูลจริงร่วมกัน ทำความเข้าใจทุก column</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ตกลง API contract ตามตาราง section 03 (อย่าข้าม!)</div>
+            <div class="task-item"><span class="task-bullet">▸</span>สร้าง GitHub repo, แบ่ง branch: <code style="color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:11px">main / feat-backend / feat-frontend</code></div>
+            <div class="task-item"><span class="task-bullet">▸</span>A สร้าง mock JSON ทุก endpoint ให้ B ใช้งานได้เลย (ไม่ต้องรอ backend)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="time-section">
+        <div class="time-label">
+          <span class="time-tag afternoon">บ่าย 12:00–18:00</span>
+          <span class="time-desc">แยกทำ</span>
+        </div>
+        <div class="split-tasks">
+          <div class="person-card person-a">
+            <div class="person-name">● คนที่ A — Backend</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ติดตั้ง Python env, FastAPI, pandas, openpyxl</div>
+            <div class="task-item"><span class="task-bullet">▸</span>เขียน data_loader.py โหลดและ clean Excel (handle null, แปลงวันที่)</div>
+            <div class="task-item"><span class="task-bullet">▸</span>คำนวณ avg_days = วันที่เสร็จ − วันที่รับเรื่อง</div>
+            <div class="task-item"><span class="task-bullet">▸</span>สร้าง endpoints: /summary, /by-type, /by-department</div>
+            <div class="task-item"><span class="task-bullet">▸</span>เปิด CORS ให้ frontend เรียกได้</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ทดสอบด้วย curl หรือ Postman ทุก endpoint</div>
+          </div>
+          <div class="person-card person-b">
+            <div class="person-name">● คนที่ B — Frontend</div>
+            <div class="task-item"><span class="task-bullet">▸</span>สร้างโปรเจกต์ด้วย Antigravity: <em>"Create React + Vite + Tailwind project"</em></div>
+            <div class="task-item"><span class="task-bullet">▸</span>สร้าง Layout: Sidebar navigation + TopBar + Content area</div>
+            <div class="task-item"><span class="task-bullet">▸</span>สร้าง component: StatCard, ChartContainer, LoadingSpinner</div>
+            <div class="task-item"><span class="task-bullet">▸</span>หน้า Dashboard skeleton — วางตำแหน่ง card และกราฟ (ยังใช้ mock data)</div>
+            <div class="task-item"><span class="task-bullet">▸</span>สร้าง api.js — centralised fetch functions ทุก endpoint</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="deliverable">
+        <span class="deliverable-icon">🎯</span>
+        <span class="deliverable-text"><strong>เป้าสิ้นวัน:</strong> A: server รันได้ localhost:8000, return JSON จริง 3 endpoints / B: เปิด localhost:5173 เห็น layout + mock data บนหน้า Dashboard</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-badge">D2</div>
+      <div class="day-info">
+        <h3>วันที่ 2 — Build Features + Connect API</h3>
+        <p>ทุกหน้าแสดงข้อมูลจริงได้ก่อนสิ้นวัน</p>
+      </div>
+      <div class="day-goal">เป้า: ทุกหน้า live ด้วยข้อมูลจริง</div>
+    </div>
+    <div class="day-body">
+
+      <div class="time-section">
+        <div class="time-label">
+          <span class="time-tag morning">เช้า 09:00–12:00</span>
+        </div>
+        <div class="split-tasks">
+          <div class="person-card person-a">
+            <div class="person-name">● คนที่ A — Backend</div>
+            <div class="task-item"><span class="task-bullet">▸</span>เพิ่ม endpoint: /performance, /by-district, /by-status</div>
+            <div class="task-item"><span class="task-bullet">▸</span>เพิ่ม endpoint: /monthly-trend (groupby month)</div>
+            <div class="task-item"><span class="task-bullet">▸</span>เพิ่ม /records รองรับ pagination + search + filter</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ทำ error handling + validate data ก่อน return</div>
+          </div>
+          <div class="person-card person-b">
+            <div class="person-name">● คนที่ B — Frontend</div>
+            <div class="task-item"><span class="task-bullet">▸</span>แทน mock data ด้วย API จริงจาก A (ใช้ api.js ที่เตรียมไว้)</div>
+            <div class="task-item"><span class="task-bullet">▸</span>Dashboard: Donut chart ประเภทคำร้อง (Recharts PieChart)</div>
+            <div class="task-item"><span class="task-bullet">▸</span>Dashboard: Bar chart Top 10 ส่วนงาน</div>
+            <div class="task-item"><span class="task-bullet">▸</span>Dashboard: Line chart แนวโน้มรายเดือน</div>
+            <div class="task-item"><span class="task-bullet">▸</span>Dashboard: 4 StatCards (รวม/เสร็จ/กำลังทำ/ค้างอยู่)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="time-section">
+        <div class="time-label">
+          <span class="time-tag afternoon">บ่าย 13:00–18:00</span>
+        </div>
+        <div class="split-tasks">
+          <div class="person-card person-a">
+            <div class="person-name">● คนที่ A — Backend + ช่วย Frontend</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ทดสอบ performance: ถ้า /records ช้า ให้ cache ผล pandas ไว้ใน memory</div>
+            <div class="task-item"><span class="task-bullet">▸</span>เพิ่ม /api/top-keywords (นับคำบ่อยจากเรื่องร้องทุกข์ด้วย pythainlp)</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ช่วย B debug ปัญหา CORS หรือ data format ที่ไม่ตรง</div>
+            <div class="task-item"><span class="task-bullet">▸</span>เตรียม Dockerfile สำหรับ deploy</div>
+          </div>
+          <div class="person-card person-b">
+            <div class="person-name">● คนที่ B — Frontend</div>
+            <div class="task-item"><span class="task-bullet">▸</span>หน้า Performance: Horizontal bar chart ระยะเวลาเฉลี่ยต่อฝ่าย</div>
+            <div class="task-item"><span class="task-bullet">▸</span>หน้า Data Table: แสดงรายการ, ค้นหา, กรองตาม type/district, pagination</div>
+            <div class="task-item"><span class="task-bullet">▸</span>Dashboard: Bar chart คำร้องตามเขต</div>
+            <div class="task-item"><span class="task-bullet">▸</span>Responsive — ทดสอบบน mobile</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="time-section">
+        <div class="time-label">
+          <span class="time-tag evening">เย็น 19:00–21:00 (sync)</span>
+        </div>
+        <div class="split-tasks full">
+          <div class="person-card both-card">
+            <div class="person-name">● ทั้งสองคน</div>
+            <div class="task-item"><span class="task-bullet">▸</span>นัด sync ทบทวนสิ่งที่ทำได้ในวันนี้</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ลิสต์ bug ที่ยังค้างอยู่ ใส่ GitHub Issues</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ตัดฟีเจอร์ที่ยังไม่เสร็จ → ย้ายเป็น "phase 2" ไม่ต้องทำพรุ่งนี้</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="deliverable">
+        <span class="deliverable-icon">🎯</span>
+        <span class="deliverable-text"><strong>เป้าสิ้นวัน:</strong> ทุกหน้า (Dashboard, Performance, Data Table) แสดงข้อมูลจริงได้ครบ ไม่มีหน้า blank</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-block">
+    <div class="day-header">
+      <div class="day-badge">D3</div>
+      <div class="day-info">
+        <h3>วันที่ 3 — Polish + Deploy + Present</h3>
+        <p>หยุดเพิ่มฟีเจอร์, โฟกัสที่ความสวยงามและ deploy</p>
+      </div>
+      <div class="day-goal">เป้า: URL online พร้อมนำเสนอ</div>
+    </div>
+    <div class="day-body">
+
+      <div class="time-section">
+        <div class="time-label">
+          <span class="time-tag morning">เช้า 09:00–12:00 — ห้ามเพิ่มฟีเจอร์</span>
+        </div>
+        <div class="split-tasks">
+          <div class="person-card person-a">
+            <div class="person-name">● คนที่ A</div>
+            <div class="task-item"><span class="task-bullet">▸</span>Deploy backend → Railway.app (ฟรี, push GitHub แล้ว auto-deploy)</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ทดสอบ production URL ทุก endpoint</div>
+            <div class="task-item"><span class="task-bullet">▸</span>แก้ bug ที่ค้างจากวันที่ 2</div>
+            <div class="task-item"><span class="task-bullet">▸</span>เพิ่ม loading state และ error message บน API</div>
+          </div>
+          <div class="person-card person-b">
+            <div class="person-name">● คนที่ B</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ปรับ theme สี, font ให้สวยงามและสม่ำเสมอ</div>
+            <div class="task-item"><span class="task-bullet">▸</span>เพิ่ม empty state และ loading skeleton บนทุกหน้า</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ทดสอบ mobile/tablet breakpoints</div>
+            <div class="task-item"><span class="task-bullet">▸</span>เปลี่ยน API URL เป็น production URL ของ A</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="time-section">
+        <div class="time-label">
+          <span class="time-tag afternoon">บ่าย 13:00–16:00 — Deploy + Presentation</span>
+        </div>
+        <div class="split-tasks full">
+          <div class="person-card both-card">
+            <div class="person-name">● ทั้งสองคน</div>
+            <div class="task-item"><span class="task-bullet">▸</span>Deploy frontend → Vercel (ลาก repo จาก GitHub ใช้เวลา 3 นาที)</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ทดสอบ end-to-end บน production URL จริง</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ทำ README.md: ติดตั้งยังไง, ใช้งานยังไง, screenshot</div>
+            <div class="task-item"><span class="task-bullet">▸</span>เตรียม slides นำเสนอ 5 หน้า: ปัญหา→แนวทาง→demo→insight→ต่อไป</div>
+            <div class="task-item"><span class="task-bullet">▸</span>ซ้อมนำเสนอ 5–10 นาที</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="deliverable">
+        <span class="deliverable-icon">🎯</span>
+        <span class="deliverable-text"><strong>เป้าสิ้นวัน:</strong> มี URL จริงที่เข้าได้จากทุกที่ + slides พร้อมนำเสนอ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 05 ANTIGRAVITY PROMPTS ── -->
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <span class="section-title">Prompt สำหรับ Google Antigravity</span>
+  </div>
+
+  <div class="prompt-section">
+    <div class="prompt-title"><span>PROMPT 1</span> ตั้งต้นโปรเจกต์ — คนที่ B ใช้วันที่ 1 เช้า</div>
+    <div class="prompt-box">
+      <div class="prompt-header">
+        <span>Antigravity · Project Setup</span>
+        <span class="prompt-tag">คนที่ B</span>
+      </div>
+      <div class="prompt-content"><span class="comment"># วาง prompt นี้ใน Antigravity ตอนเริ่มต้น</span>
+
+Create a React + Vite + Tailwind CSS dashboard app for analyzing 
+Thai citizen complaint data from Khon Kaen Municipality.
+
+<span class="keyword">Pages needed:</span>
+<span class="value">1.</span> Dashboard - overview stats and charts
+<span class="value">2.</span> Performance - response time analysis  
+<span class="value">3.</span> Data Table - searchable/filterable records
+
+<span class="keyword">Components needed:</span>
+- Sidebar navigation (Thai labels: แดชบอร์ด, ประสิทธิภาพ, ข้อมูล)
+- StatCard component (title, value, subtitle, color prop)
+- ChartContainer component (title, loading state)
+- LoadingSpinner component
+
+<span class="keyword">API base URL:</span> <span class="string">http://localhost:8000/api</span>
+Create api.js with fetch functions for:
+<span class="string">getSummary(), getByType(), getByDepartment(), 
+getPerformance(), getByDistrict(), getRecords(page, search, type)</span>
+
+<span class="keyword">Color theme:</span> Dark navy background (#0a0e17), 
+cyan accent (#00d4ff), clean data visualization aesthetic.
+Use Recharts for all charts.</div>
+    </div>
+  </div>
+
+  <div class="prompt-section">
+    <div class="prompt-title"><span>PROMPT 2</span> สร้าง Dashboard charts — คนที่ B ใช้วันที่ 2</div>
+    <div class="prompt-box">
+      <div class="prompt-header">
+        <span>Antigravity · Dashboard Charts</span>
+        <span class="prompt-tag">คนที่ B</span>
+      </div>
+      <div class="prompt-content">Build the Dashboard page with these charts using Recharts:
+
+<span class="keyword">1. PieChart</span> - complaint types (ประเภทคำร้อง)
+   Data from: <span class="string">GET /api/by-type</span> → [{type, count, percent}]
+
+<span class="keyword">2. BarChart</span> - top 10 departments (ส่วนงาน) by complaint count
+   Data from: <span class="string">GET /api/by-department</span> → [{dept, count, avg_days}]
+   
+<span class="keyword">3. LineChart</span> - monthly trend for past 12 months
+   Data from: <span class="string">GET /api/monthly-trend</span> → [{month, count}]
+
+<span class="keyword">4. BarChart</span> - complaints by district (เขต)
+   Data from: <span class="string">GET /api/by-district</span> → [{district, count}]
+
+<span class="keyword">4 StatCards at top:</span>
+- Total complaints (สีฟ้า)
+- Completed (สีเขียว) 
+- In progress (สีเหลือง)
+- Overdue/pending (สีแดง)
+
+Each chart should have loading skeleton and 
+Thai language labels on axes. Responsive grid layout.</div>
+    </div>
+  </div>
+
+  <div class="prompt-section">
+    <div class="prompt-title"><span>PROMPT 3</span> FastAPI Backend — คนที่ A ใช้วันที่ 1</div>
+    <div class="prompt-box">
+      <div class="prompt-header">
+        <span>Antigravity · Python FastAPI Backend</span>
+        <span class="prompt-tag">คนที่ A</span>
+      </div>
+      <div class="prompt-content">Create a FastAPI backend for Thai municipal complaint data analysis.
+
+<span class="keyword">Data source:</span> Excel file <span class="string">"ข้อมูลคำร้อง_sampled.xlsx"</span>
+<span class="keyword">Columns:</span> ส่วนงาน, ฝ่าย, เลขคำร้อง, เรื่องร้องทุกข์, 
+         ประเภทคำร้อง, เขต, ชุมชน, วันที่รับเรื่อง, วันที่เสร็จ, สถานะ
+
+<span class="keyword">Setup:</span>
+- Load Excel with pandas on startup, cache in memory
+- Parse dates: วันที่รับเรื่อง and วันที่เสร็จ  
+- Calculate: avg_days = วันที่เสร็จ - วันที่รับเรื่อง
+- Enable CORS for all origins (development)
+
+<span class="keyword">Endpoints to create:</span>
+<span class="value">GET /api/summary</span>        → total, by status counts
+<span class="value">GET /api/by-type</span>         → group by ประเภทคำร้อง
+<span class="value">GET /api/by-department</span>   → group by ส่วนงาน + avg_days
+<span class="value">GET /api/performance</span>     → avg/min/max days per ฝ่าย
+<span class="value">GET /api/by-district</span>     → group by เขต, sorted desc
+<span class="value">GET /api/by-status</span>       → group by สถานะ
+<span class="value">GET /api/monthly-trend</span>   → count by month (วันที่รับเรื่อง)
+<span class="value">GET /api/records</span>         → paginated, ?page=1&search=&type=
+
+Return all responses as JSON. Handle null values gracefully.</div>
+    </div>
+  </div>
+
+  <!-- ── 06 CHECKLIST ── -->
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <span class="section-title">Checklist ก่อน Submit / นำเสนอ</span>
+  </div>
+
+  <div class="checklist-wrap">
+    <ul class="checklist">
+      <li>
+        <div class="check-box"></div>
+        <span class="check-label">ทุก API endpoint return ข้อมูลถูกต้อง ทดสอบด้วย production URL</span>
+        <span class="check-who a">A</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span class="check-label">Dashboard แสดงกราฟครบ ไม่มีหน้า blank หรือ error console</span>
+        <span class="check-who b">B</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span class="check-label">Data Table ค้นหาและกรองได้จริง, pagination ทำงานถูก</span>
+        <span class="check-who b">B</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span class="check-label">หน้า Performance แสดงระยะเวลาเฉลี่ยต่อฝ่ายถูกต้อง</span>
+        <span class="check-who both">ทั้งคู่</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span class="check-label">ทดสอบบน mobile / tablet ไม่มี layout พัง</span>
+        <span class="check-who b">B</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span class="check-label">Frontend deploy บน Vercel มี URL จริง</span>
+        <span class="check-who b">B</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span class="check-label">Backend deploy บน Railway มี URL จริง</span>
+        <span class="check-who a">A</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span class="check-label">README.md มีคำอธิบาย, วิธีติดตั้ง, screenshot</span>
+        <span class="check-who both">ทั้งคู่</span>
+      </li>
+      <li>
+        <div class="check-box"></div>
+        <span class="check-label">Slides นำเสนอ 5 หน้าพร้อม ซ้อมแล้วอยู่ใน 10 นาที</span>
+        <span class="check-who both">ทั้งคู่</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ── 07 GOLDEN RULES ── -->
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <span class="section-title">กฎ 5 ข้อ ห้ามทำลาย</span>
+  </div>
+
+  <div class="rules-grid">
+    <div class="rule-card">
+      <div class="rule-num">01</div>
+      <div class="rule-title">Mock JSON ก่อน 3 ชม.</div>
+      <div class="rule-desc">A ต้องทำ mock JSON ให้ B ใช้งานได้ทันที ไม่ต้องรอ backend จริง</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">02</div>
+      <div class="rule-title">API contract อย่าเปลี่ยน</div>
+      <div class="rule-desc">ตกลง JSON format วันแรกแล้วห้ามแก้ ถ้าจะเพิ่มให้เพิ่ม field เท่านั้น</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">03</div>
+      <div class="rule-title">วันที่ 3 เช้า หยุดเพิ่มฟีเจอร์</div>
+      <div class="rule-desc">หลัง 09:00 วันที่ 3 ห้าม code ฟีเจอร์ใหม่ polish + deploy อย่างเดียว</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">04</div>
+      <div class="rule-title">Sync ทุกวัน</div>
+      <div class="rule-desc">นัด sync เย็นทุกวัน 30 นาที อัพเดทสถานะและ unblock กันก่อนนอน</div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">05</div>
+      <div class="rule-title">ใช้ Antigravity อย่างชาญฉลาด</div>
+      <div class="rule-desc">Generate boilerplate ได้ แต่ต้องเข้าใจโค้ดที่ได้มา อย่า copy แบบไม่รู้เรื่อง</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <span>ขอนแก่น Smart City · Civic Data Analytics</span>
+  <span>3 วัน · 2 คน · 46,189 records</span>
+</div>
+
+</body>
+</html>
